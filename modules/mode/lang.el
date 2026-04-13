@@ -155,8 +155,29 @@
 (use-package! racket-mode
   :defer t
   :custom
-  (racket-xp-eldoc-level 'minimal)
+  (racket-xp-eldoc-level 'complete)
   :config
+  (add-hook! 'racket-mode-hook
+             ;; full list: https://www.reddit.com/r/emacs/comments/17bdn9x/how_to_disable_everything_from_an_lsp_except_for/
+             (setq eglot-ignored-server-capabilities
+                   '(:hoverProvider ;; racket-xp-mode provides docs
+                     :completionProvider ;; and completion
+                     :signatureHelpProvider ;; etc
+                     :documentFormattingProvider
+                     :documentRangeFormattingProvider
+                     :documentOnTypeFormattingProvider))
+             ;; TODO improved syntax highlight, akin to lsp-mode:
+             ;; - highlight variable uses red
+             ;; - highlight function uses blue
+             (racket-xp-mode))
+  (add-hook! 'racket-xp-mode-hook
+             ;; disable flycheck, handle checking with racket-mode instead
+             (setq flycheck-disabled-checkers '(racket eglot-check))
+             ;; (flycheck-mode -1)
+             ;; (flycheck-eglot-mode -1)
+             )
+  ;; racket uses non-breaking chars for the doc, so don't show them
+  (setq nobreak-char-display nil)
   (map! :map 'racket-mode-map
         :i "C-\\" #'racket-insert-lambda
         :nmv "<TAB>" #'evil-jump-item
