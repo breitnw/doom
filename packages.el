@@ -66,10 +66,7 @@
 
 (package! breadcrumb)
 
-(package! opam-switch-mode :disable t)
-
-;; use instead of flycheck-popup-tip
-;; (package! flycheck-pos-tip)
+;; (package! opam-switch-mode :disable t)
 
 ;; (package! ultra-scroll)
 

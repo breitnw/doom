@@ -21,7 +21,7 @@
   :defer t
   :custom
   (corfu-auto-delay 0.1)
-  (corfu-auto-prefix 1)
+  (corfu-auto-prefix 2)
   :config
   (setq corfu-max-width 80)
   ;; automatically select the first candidate

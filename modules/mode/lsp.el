@@ -4,7 +4,7 @@
 
 ;; NOTE It might also be necessary to set LSP_USE_PLISTS in the terminal
 ;; before installing Doom, I had some issues with this
-(setenv "LSP_USE_PLISTS" "true")
+;; (setenv "LSP_USE_PLISTS" "true")
 
 (use-package! eglot
   :custom

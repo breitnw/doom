@@ -22,8 +22,9 @@
 ;; this is broken, causes the wrong font to render in childframes
 
 (let* ((wayland (string= (getenv "XDG_SESSION_TYPE") "wayland"))
-       (font-size (if wayland 9.5 12))
+       (font-size (if wayland 9.5 10))
        (global-font (font-spec :family "Monospace" :size font-size))
+       ;; (global-font (font-spec :family "Cozette" :size font-size :foundry "UNKN"))
        (symbol-font (font-spec :family "BitmapGlyphs" :size font-size)))
   (setq doom-font global-font)
   (setq doom-symbol-font symbol-font)

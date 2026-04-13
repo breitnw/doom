@@ -36,6 +36,7 @@
       (0 (prog1 () (compose-region (match-beginning 1) (match-end 1) "∙"))))))
   ;; By default, leading stars should be shown, and we shouldn't indent
   (setq org-hide-leading-stars nil
+        org-hide-emphasis-markers t
         org-startup-indented nil)
   ;; Also, wrapping should work as expected (e.g., lines with bullets)
   (add-hook! 'org-mode-hook

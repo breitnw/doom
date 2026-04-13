@@ -211,6 +211,7 @@
   :defer t
   :config
   ;; automatically show TeX errors when compiling
+  (setq +latex-indent-item-continuation-offset 0)
   (setq TeX-error-overview-open-after-TeX-run t
         font-latex-fontify-script nil))
 
