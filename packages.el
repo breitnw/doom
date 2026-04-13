@@ -68,6 +68,9 @@
 
 (package! opam-switch-mode :disable t)
 
+;; use instead of flycheck-popup-tip
+;; (package! flycheck-pos-tip)
+
 ;; (package! ultra-scroll)
 
 ;; colemak bindings

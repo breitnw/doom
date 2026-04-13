@@ -39,3 +39,9 @@
     `(eldoc-box-border :background ,(doom-color 'comments))
     `(eldoc-box-markdown-separator :foreground ,(doom-color 'comments) :strike-through t)
     `(markdown-code-face :background ,(doom-color 'bg))))
+
+(use-package! flycheck-posframe
+  :custom
+  (flycheck-posframe-border-width 1)
+  (flycheck-posframe-border-use-error-face t)
+  (flycheck-posframe-prefix "> "))
