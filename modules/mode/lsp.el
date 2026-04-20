@@ -44,4 +44,7 @@
   :custom
   (flycheck-posframe-border-width 1)
   (flycheck-posframe-border-use-error-face t)
-  (flycheck-posframe-prefix "> "))
+  (flycheck-posframe-prefix "> ")
+  :config
+  (add-to-list 'flycheck-posframe-inhibit-functions
+               #'eldoc-box--frame-visible-p))
