@@ -156,28 +156,17 @@
   :defer t
   :custom
   (racket-xp-eldoc-level 'complete)
+  (racket-xp-add-binding-faces t)
   :config
+  (custom-set-faces!
+    '(racket-xp-binding-import-use-face :inherit font-lock-function-call-face)
+    '(racket-xp-binding-local-use-face :inherit font-lock-variable-use-face))
   (add-hook! 'racket-mode-hook
-             ;; full list: https://www.reddit.com/r/emacs/comments/17bdn9x/how_to_disable_everything_from_an_lsp_except_for/
-             (setq eglot-ignored-server-capabilities
-                   '(:hoverProvider ;; racket-xp-mode provides docs
-                     :completionProvider ;; and completion
-                     :signatureHelpProvider ;; etc
-                     :documentFormattingProvider
-                     :documentRangeFormattingProvider
-                     :documentOnTypeFormattingProvider))
-             ;; TODO improved syntax highlight, akin to lsp-mode:
-             ;; - highlight variable uses red
-             ;; - highlight function uses blue
-             (racket-xp-mode))
+    (setq-local nobreak-char-display nil)
+    (racket-xp-mode))
   (add-hook! 'racket-xp-mode-hook
-             ;; disable flycheck, handle checking with racket-mode instead
-             (setq flycheck-disabled-checkers '(racket eglot-check))
-             ;; (flycheck-mode -1)
-             ;; (flycheck-eglot-mode -1)
-             )
+    (setq flycheck-disabled-checkers '(racket eglot-check))) ;; use racket-mode for checking
   ;; racket uses non-breaking chars for the doc, so don't show them
-  (setq nobreak-char-display nil)
   (map! :map 'racket-mode-map
         :i "C-\\" #'racket-insert-lambda
         :nmv "<TAB>" #'evil-jump-item
