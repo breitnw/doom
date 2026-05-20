@@ -9,6 +9,10 @@
                                     ("~/Desktop/school/" . 2)
                                     ("~/Config/" . 2))))
 
+;; use python to highlight directories
+;; must be set before treemacs is loaded
+(setq +treemacs-git-mode 'deferred)
+
 (use-package! treemacs
   :defer t
   :after nitree
