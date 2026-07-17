@@ -174,6 +174,11 @@
 
 ;; haskell ------------------------------------
 
+(use-package! haskell-mode
+  :config
+  (map! :map 'haskell-mode-map
+        "C-c C-/" #'haskell-hoogle-lookup-from-local))
+
 (use-package! haskell-indentation
   :hook 'haskell-mode-hook)
 
