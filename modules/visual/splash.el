@@ -1,7 +1,8 @@
 ;;; modules/visual/splash.el -*- lexical-binding: t; -*-
 
 (defun wizard ()
-  (let ((banner '("            ,    _      *"
+  (let ((banner '(" " " "
+                  "            ,    _      *"
                   "           /|   | |  *   "
                   "         _/_\\_  >_< *  * "
                   "        .-\\-/.   |       "
@@ -44,11 +45,6 @@
         ("Jump to bookmark" :icon
          (nerd-icons-octicon "nf-oct-bookmark" :face '+dashboard-menu-title)
          :action bookmark-jump)
-        ("Open private configuration" :icon
-         (nerd-icons-octicon "nf-oct-tools" :face '+dashboard-menu-title)
-         :when
-         (file-directory-p doom-user-dir)
-         :action doom/open-private-config)
         ("Open documentation" :icon
          (nerd-icons-faicon "nf-fa-book" :face '+dashboard-menu-title)
          :action doom/help)))
@@ -57,7 +53,7 @@
             (lambda ()
               (+dashboard-insert
                (with-temp-buffer
-                 (insert (propertize " " 'display '(space . (:relative-height 2.0))) "\n")
+                 (insert (propertize " " 'display '(space . (:relative-height 1.0))) "\n")
                  (insert-text-button
                   (or (nerd-icons-faicon "nf-fa-github_alt"
                                          :face '+dashboard-footer-icon
