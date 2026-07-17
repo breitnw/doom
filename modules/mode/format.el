@@ -27,5 +27,5 @@
         '("alejandra"))
 
   ;; Haskell ------------------------------------
-  (setf (alist-get 'haskell-mode apheleia-mode-alist) 'ormolu)
-  (setf (alist-get 'haskell-ts-mode apheleia-mode-alist) 'ormolu))
+  (setf (alist-get 'haskell-mode apheleia-mode-alist) 'fourmolu)
+  (setf (alist-get 'haskell-ts-mode apheleia-mode-alist) 'fourmolu))
