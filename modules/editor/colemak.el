@@ -126,25 +126,14 @@
     (evil-beginning-of-visual-line) ;; to scroll to the beginning of the line
     (evil-first-non-blank-of-visual-line))
 
-  ;; "big" scroll up and down
-  (defvar scroll-pages 0.25)
-  (defun pages->lines (num-pages)
-    (truncate (* (window-height) num-pages)))
-  (evil-define-command my-scroll-up ()
-    "scroll up 0.25 pages"
-    (evil-scroll-up (pages->lines scroll-pages)))
-  (evil-define-command my-scroll-down ()
-    "scroll down 0.25 pages"
-    (evil-scroll-down (pages->lines scroll-pages)))
-
   ;; custom keymaps for big scrolls and undo/redo
-  (map! :map evil-colemak-basics-keymap
-        :mnv "H" #'my-scroll-to-start
-        :mnv "N" #'big-scroll-down
-        :mnv "E" #'big-scroll-up
-        :mnv "I" #'evil-end-of-line
-        :n "l" #'evil-undo
-        :n "L" #'evil-redo)
+  (evil-define-minor-mode-key '(motion normal visual) 'evil-colemak-basics-mode
+    "H" #'my-scroll-to-start
+    "N" #'big-scroll-down
+    "E" #'big-scroll-up
+    "I" #'evil-end-of-line
+    "l" #'evil-undo
+    "L" #'evil-redo)
 
   ;; use evil-snipe-mode-map for "s"
   (map! :map evil-snipe-mode-map
