@@ -163,7 +163,8 @@
     '(racket-xp-binding-local-use-face :inherit font-lock-variable-use-face))
   (add-hook! 'racket-mode-hook
     (setq-local nobreak-char-display nil)
-    (racket-xp-mode))
+    (racket-xp-mode)
+    (racket-smart-open-bracket-mode))
   (add-hook! 'racket-xp-mode-hook
     (setq flycheck-disabled-checkers '(racket eglot-check))) ;; use racket-mode for checking
   ;; racket uses non-breaking chars for the doc, so don't show them
